@@ -35,3 +35,7 @@ Depois, abra o endereço indicado pelo servidor.
 ## Dados
 
 As tarefas ficam somente no navegador do usuário usando `localStorage`. O MVP não utiliza banco de dados, API externa, chave ou serviço pago.
+
+## Sabor que Cuida
+
+A pasta `sabor-que-cuida/` contém o site do **Guia de Saúde: Sabor que Cuida** (projeto de extensão Entre o rio e a saúde): 10 receitas com reaproveitamento, plano de movimento em casa com cronômetro do circuito, quiz e o guia completo para folhear. Site estático — abra `sabor-que-cuida/index.html` ou rode `npx serve sabor-que-cuida`.

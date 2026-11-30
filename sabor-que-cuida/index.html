@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabor que Cuida</title>
+<meta name="description" content="Guia de Saúde: Sabor que Cuida — receitas com reaproveitamento, movimento em casa e autocuidado para prevenção e controle da hipertensão e do diabetes. Projeto Entre o rio e a saúde, Comunidade Ribeirinha São Sebastião, Porto Velho - RO.">
+<meta name="theme-color" content="#0f2f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Início">
+    <span class="brand-mark">🌿</span>
+    <span class="brand-txt"><b>Sabor que Cuida</b><small>Entre o rio e a saúde</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Seções">
+    <a href="#projeto">O projeto</a>
+    <a href="#riscos">Fatores de risco</a>
+    <a href="#receitas">Receitas</a>
+    <a href="#movimento">Movimento</a>
+    <a href="#livro">Folhear o guia</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro/escuro">🌓</button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="leaves" aria-hidden="true"><i>🍃</i><i>🌿</i><i>🍃</i><i>🌱</i><i>🍃</i><i>🌿</i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Guia de Saúde · Projeto de Extensão PIEPE III · Medicina</p>
+      <h1>Sabor<br><span>que cuida</span></h1>
+      <p class="lead">Alimentação saudável, autocuidado e movimento para prevenção e controle da <b>hipertensão</b> e do <b>diabetes</b>.</p>
+      <p class="place">📍 Comunidade Ribeirinha São Sebastião · Porto Velho - RO</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#receitas">Ver as 10 receitas</a>
+        <a class="btn btn-ghost" href="#movimento">Plano de movimento</a>
+      </div>
+      <ul class="pillars">
+        <li><span>🥗</span>Alimentação saudável</li>
+        <li><span>🏃</span>Atividade física</li>
+        <li><span>🧘</span>Autocuidado</li>
+        <li><span>❤️</span>Saúde</li>
+        <li><span>🤝</span>Comunidade</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="blob"><img src="img/capa.webp" alt="Camilla e Kauan, personagens do guia, com uma cesta de frutas e verduras às margens do rio" width="898" height="516"></div>
+      <div class="sticker s1">Rios que conectam,<br>saúde que transforma.</div>
+      <div class="sticker s2">Feito com carinho para a<br>Comunidade São Sebastião 💚</div>
+    </div>
+  </div>
+  <svg class="river" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0,80 C240,130 480,30 720,80 C960,130 1200,30 1440,80 L1440,160 L0,160Z"/>
+    <path class="w2" d="M0,100 C240,60 480,140 720,100 C960,60 1200,140 1440,100 L1440,160 L0,160Z"/>
+    <path class="w3" d="M0,120 C360,150 720,95 1080,125 C1260,140 1360,120 1440,118 L1440,160 L0,160Z"/>
+  </svg>
+  <div class="canoe" aria-hidden="true">🛶</div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="stats wrap" aria-label="O guia em números">
+  <div class="stat"><b data-count="10">0</b><span>receitas com reaproveitamento</span></div>
+  <div class="stat"><b data-count="5">0</b><span>dias de movimento em casa</span></div>
+  <div class="stat"><b data-count="33">0</b><span>páginas ilustradas</span></div>
+  <div class="stat"><b data-count="12">0</b><span>estudantes autores</span></div>
+</section>
+
+<!-- PROJETO -->
+<section class="section" id="projeto">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">O projeto</p>
+      <h2>Da nossa gente, para um futuro mais saudável</h2>
+    </div>
+    <div class="proj-grid">
+      <article class="card objetivo reveal">
+        <span class="tag">🎯 Objetivo</span>
+        <p class="big">Promover alimentação saudável, movimento e autocuidado, com orientações simples para prevenir e controlar a hipertensão e o diabetes.</p>
+        <p class="hand">“Cuidar da rotina é cuidar da vida.”</p>
+      </article>
+      <article class="card persona reveal">
+        <div class="ph">👩🏼‍⚕️</div>
+        <h3>Camilla</h3>
+        <ul><li>Escuta e acolhe</li><li>Incentiva alimentação saudável</li><li>Valoriza o autocuidado</li><li>Ajuda no controle da pressão e da glicemia</li></ul>
+      </article>
+      <article class="card persona reveal">
+        <div class="ph">👨🏽‍⚕️</div>
+        <h3>Kauan</h3>
+        <ul><li>Orienta com clareza</li><li>Motiva a atividade física</li><li>Fortalece a rotina saudável</li><li>Ajuda na prevenção da hipertensão e do diabetes</li></ul>
+      </article>
+    </div>
+    <p class="juntos reveal">Juntos, Camilla e Kauan ajudam a transformar <b>informação em cuidado</b>, incentivando rotina saudável, alimentação equilibrada, movimento e acompanhamento da pressão arterial e da glicemia.</p>
+  </div>
+</section>
+
+<!-- RISCOS -->
+<section class="section alt" id="riscos">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Prevenir é cuidar</p>
+      <h2>Fatores de risco: hipertensão e diabetes</h2>
+      <p class="sub">Reconhecer os fatores de risco é o primeiro passo para prevenir e cuidar da saúde.</p>
+    </div>
+    <div class="risk-grid" id="riskGrid"></div>
+    <div class="habits reveal">
+      <h3>Adote hábitos saudáveis e viva melhor!</h3>
+      <div class="habit-grid" id="habitGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEITAS -->
+<section class="section" id="receitas">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Nossas receitas</p>
+      <h2>Sabor, saúde e aproveitamento dos alimentos da nossa terra</h2>
+      <p class="sub">Cascas, talos e entrecascas que iriam para o lixo viram comida de verdade. Toque em uma receita para ver ingredientes, modo de preparo e como ela ajuda na HAS e no diabetes.</p>
+    </div>
+    <div class="values reveal">
+      <div><span>♻️</span><b>Reaproveitamento</b><small>Evita o desperdício e valoriza os alimentos da região.</small></div>
+      <div><span>❤️</span><b>Saúde</b><small>Ajuda na prevenção da hipertensão, diabetes e outras doenças.</small></div>
+      <div><span>👩‍🍳</span><b>Sabor</b><small>Receitas simples, práticas e deliciosas com ingredientes regionais.</small></div>
+      <div><span>🏡</span><b>Comunidade</b><small>Mais saúde para as famílias ribeirinhas e um futuro melhor.</small></div>
+    </div>
+    <div class="filters" role="toolbar" aria-label="Filtrar receitas">
+      <button class="chip on" data-f="todas">Todas</button>
+      <button class="chip" data-f="bebida">🥤 Bebida</button>
+      <button class="chip" data-f="prato">🍲 Pratos</button>
+      <button class="chip" data-f="lanche">🥔 Lanche</button>
+      <button class="chip" data-f="forno">🍞 Pães e bolos</button>
+      <label class="search"><span aria-hidden="true">🔎</span><input id="busca" type="search" placeholder="Buscar ingrediente… (ex.: banana)" aria-label="Buscar receita por ingrediente"></label>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <p class="empty" id="emptyMsg" hidden>Nenhuma receita com esse ingrediente. Tente “banana”, “casca” ou “ovo”.</p>
+    <p class="tagline reveal">Aproveitar os alimentos também é cuidar da saúde. 🌿</p>
+  </div>
+</section>
+
+<!-- MOVIMENTO -->
+<section class="section move" id="movimento">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Movimento em casa</p>
+      <h2>Camilla e Kauan mostram como se movimentar com segurança</h2>
+      <p class="sub">A progressão deve respeitar a capacidade de cada pessoa.</p>
+    </div>
+    <div class="oms-grid" id="omsGrid"></div>
+
+    <details class="antes reveal" open>
+      <summary>✅ Antes de começar</summary>
+      <ul id="antesList"></ul>
+      <p class="hand">Começar aos poucos também é cuidar da pressão, da glicemia e da saúde do coração.</p>
+    </details>
+
+    <div class="fisio reveal">
+      <img src="img/fisio.webp" alt="Margarethath, fisioterapeuta do guia" width="250" height="700" loading="lazy">
+      <div>
+        <p class="bubble">Eu sou <b>Margarethath</b>, fisioterapeuta, e vou te ajudar a se movimentar com segurança! 💙</p>
+        <p class="muted">Escolha o dia e marque os exercícios conforme for fazendo. Seu progresso fica salvo neste aparelho.</p>
+      </div>
+    </div>
+
+    <div class="days" role="tablist" aria-label="Dias da semana" id="dayTabs"></div>
+    <div class="day-panel" id="dayPanel" role="tabpanel"></div>
+
+    <div class="week-progress">
+      <span>Sua semana</span>
+      <div class="bar"><i id="weekBar"></i></div>
+      <b id="weekPct">0%</b>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="section alt" id="beneficios">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Mais saúde, mais vida para o seu dia a dia</p>
+      <h2>A prática regular de atividades físicas traz muitos benefícios</h2>
+    </div>
+    <div class="ben-grid" id="benGrid"></div>
+    <div class="small-steps reveal">
+      <h3>Pequenas atitudes, grandes resultados! <span>Movimento hoje, mais saúde amanhã.</span></h3>
+      <ul>
+        <li><span>🏃</span>Mantenha a regularidade.</li>
+        <li><span>💧</span>Beba água.</li>
+        <li><span>🛏️</span>Tenha uma boa qualidade de sono.</li>
+        <li><span>🍎</span>Alimente-se bem.</li>
+        <li><span>🤝</span>Cuide de você e inspire outras pessoas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+  <div class="wrap narrow">
+    <div class="head reveal">
+      <p class="eyebrow">Teste rápido</p>
+      <h2>O que você aprendeu com o guia?</h2>
+    </div>
+    <div class="quiz card" id="quizBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- LIVRO -->
+<section class="section alt" id="livro">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">O guia completo</p>
+      <h2>Folheie as 33 páginas</h2>
+      <p class="sub">Toque em uma página para abrir. Use as setas do teclado ou deslize para passar.</p>
+    </div>
+    <div class="book-grid" id="bookGrid"></div>
+  </div>
+</section>
+
+<!-- GRATIDÃO -->
+<section class="section thanks" id="gratidao">
+  <div class="wrap narrow center">
+    <p class="eyebrow light">Nossa gratidão</p>
+    <h2>Obrigado por acompanhar esta jornada de saúde, autocuidado e prevenção.</h2>
+    <p>Agradecemos à Comunidade Ribeirinha São Sebastião pela acolhida, confiança e participação neste projeto. Este guia foi preparado com carinho para incentivar hábitos mais saudáveis, fortalecendo a alimentação equilibrada, a prática de atividade física, o autocuidado e a prevenção da hipertensão e do diabetes.</p>
+    <blockquote>“Cuidar da saúde é cuidar da vida, da família e da comunidade.”</blockquote>
+    <div class="authors">
+      <h3>Autores</h3>
+      <ul id="authorList"></ul>
+      <p class="orient">Orientador: <b id="orientador"></b></p>
+    </div>
+    <a class="btn btn-light" href="https://www.instagram.com/entreorioesaude.afya/" target="_blank" rel="noopener">📷 @entreorioesaude.afya</a>
+    <p class="hand big-hand">Até a próxima! 🌿</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Guia de Saúde: Sabor que Cuida</b> · Projeto de Extensão Entre o rio e a saúde — PIEPE III | Medicina · Comunidade Ribeirinha São Sebastião · Porto Velho - RO</p>
+    <p class="disclaimer">Conteúdo educativo. Não substitui consulta, diagnóstico ou tratamento. Pessoas com hipertensão, diabetes ou outras condições devem manter acompanhamento com profissionais de saúde.</p>
+    <p class="refs">Referências: BRASIL. Ministério da Saúde. <i>Guia de atividade física para a população brasileira</i>. Brasília, 2021. · WORLD HEALTH ORGANIZATION. <i>WHO guidelines on physical activity and sedentary behaviour</i>. Geneva, 2020.</p>
+  </div>
+</footer>
+
+<!-- MODAL RECEITA -->
+<dialog class="modal" id="recipeModal" aria-labelledby="mTitle">
+  <div class="modal-inner" id="modalInner"></div>
+</dialog>
+
+<!-- LIGHTBOX -->
+<dialog class="lightbox" id="lightbox" aria-label="Página do guia">
+  <button class="lb-close" data-close aria-label="Fechar">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Página anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" aria-label="Próxima página">›</button>
+</dialog>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
