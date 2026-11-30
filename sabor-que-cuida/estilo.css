@@ -44,7 +44,7 @@ button{font:inherit;cursor:pointer}
 
 /* progress + nav */
 .progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,var(--leaf),var(--orange));z-index:60}
-.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:10px max(16px,calc((100% - 1180px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:16px;padding:10px max(16px,calc((100% - 1180px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-color:var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--leaf-soft);font-size:22px}
@@ -124,7 +124,7 @@ button{font:inherit;cursor:pointer}
 .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--leaf-soft);color:var(--green);font-weight:800;font-size:.85rem}
 
 .reveal{opacity:1}
-.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal{transform:translateY(22px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
 
 /* projeto */
