@@ -24,6 +24,7 @@
     <a href="#projeto">O projeto</a>
     <a href="#riscos">Fatores de risco</a>
     <a href="#receitas">Receitas</a>
+    <a href="#cardapio">Cardápio</a>
     <a href="#movimento">Movimento</a>
     <a href="#livro">Folhear o guia</a>
   </nav>
@@ -41,7 +42,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker">Guia de Saúde · Projeto de Extensão PIEPE III · Medicina</p>
-      <h1>Sabor<br><span>que cuida</span></h1>
+      <h1><span class="split">Sabor</span><br><span class="script">que cuida</span></h1>
       <p class="lead">Alimentação saudável, autocuidado e movimento para prevenção e controle da <b>hipertensão</b> e do <b>diabetes</b>.</p>
       <p class="place">📍 Comunidade Ribeirinha São Sebastião · Porto Velho - RO</p>
       <div class="cta">
@@ -57,7 +58,13 @@
       </ul>
     </div>
     <div class="hero-art">
-      <div class="blob"><img src="img/capa.webp" alt="Camilla e Kauan, personagens do guia, com uma cesta de frutas e verduras às margens do rio" width="898" height="516"></div>
+      <div class="stage" id="stage">
+        <div class="cover3d" id="cover3d">
+          <img src="img/paginas/p01.webp" alt="Capa do Guia de Saúde: Sabor que Cuida, com Camilla e Kauan às margens do rio" width="900" height="1273">
+          <span class="gloss" aria-hidden="true"></span>
+        </div>
+        <div class="cover-shadow" aria-hidden="true"></div>
+      </div>
       <div class="sticker s1">Rios que conectam,<br>saúde que transforma.</div>
       <div class="sticker s2">Feito com carinho para a<br>Comunidade São Sebastião 💚</div>
     </div>
@@ -77,6 +84,11 @@
   <div class="stat"><b data-count="33">0</b><span>páginas ilustradas</span></div>
   <div class="stat"><b data-count="12">0</b><span>estudantes autores</span></div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>Rios que conectam, saúde que transforma</span><i>🌿</i><span>Comida de verdade também cuida da saúde</span><i>🍌</i><span>Aproveitar os alimentos também é cuidar da saúde</span><i>🛶</i><span>Movimento hoje, mais saúde amanhã</span><i>💚</i><span>Saúde também nasce na nossa terra</span><i>🌿</i>
+  <span>Rios que conectam, saúde que transforma</span><i>🌿</i><span>Comida de verdade também cuida da saúde</span><i>🍌</i><span>Aproveitar os alimentos também é cuidar da saúde</span><i>🛶</i><span>Movimento hoje, mais saúde amanhã</span><i>💚</i><span>Saúde também nasce na nossa terra</span><i>🌿</i>
+</div></div>
 
 <!-- PROJETO -->
 <section class="section" id="projeto">
@@ -136,6 +148,11 @@
       <div><span>👩‍🍳</span><b>Sabor</b><small>Receitas simples, práticas e deliciosas com ingredientes regionais.</small></div>
       <div><span>🏡</span><b>Comunidade</b><small>Mais saúde para as famílias ribeirinhas e um futuro melhor.</small></div>
     </div>
+    <div class="team reveal">
+      <h3>Quem cozinha com você</h3>
+      <p class="muted">Estudantes de Medicina que apresentam cada receita. Toque em alguém para abrir a receita.</p>
+      <div class="team-row" id="teamRow"></div>
+    </div>
     <div class="filters" role="toolbar" aria-label="Filtrar receitas">
       <button class="chip on" data-f="todas">Todas</button>
       <button class="chip" data-f="bebida">🥤 Bebida</button>
@@ -147,6 +164,29 @@
     <div class="recipe-grid" id="recipeGrid"></div>
     <p class="empty" id="emptyMsg" hidden>Nenhuma receita com esse ingrediente. Tente “banana”, “casca” ou “ovo”.</p>
     <p class="tagline reveal">Aproveitar os alimentos também é cuidar da saúde. 🌿</p>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section class="section menu-sec" id="cardapio">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Monte sua semana</p>
+      <h2>Seu cardápio Sabor que Cuida</h2>
+      <p class="sub">Escolha uma receita do guia para cada dia ou sorteie uma semana inteira. Veja quanta coisa deixa de ir para o lixo.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-days" id="menuDays"></div>
+      <aside class="menu-sum" aria-live="polite">
+        <div class="jar" aria-hidden="true"><div class="jar-fill" id="jarFill"></div><span id="jarNum">0</span></div>
+        <h3 id="sumTitle">partes de alimentos salvas do lixo</h3>
+        <ul id="sumList"></ul>
+        <div class="menu-btns">
+          <button class="btn btn-primary" id="shuffle">🎲 Sortear semana</button>
+          <button class="btn btn-ghost" id="clearMenu">Limpar</button>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -223,9 +263,22 @@
     <div class="head reveal">
       <p class="eyebrow">O guia completo</p>
       <h2>Folheie as 33 páginas</h2>
-      <p class="sub">Toque em uma página para abrir. Use as setas do teclado ou deslize para passar.</p>
+      <p class="sub">Toque na página da direita para avançar e na da esquerda para voltar. No teclado, use as setas.</p>
     </div>
-    <div class="book-grid" id="bookGrid"></div>
+    <div class="flip-wrap">
+      <div class="book" id="book" tabindex="0" role="region" aria-label="Livro Sabor que Cuida, use as setas para folhear"></div>
+      <div class="flip-ctrl">
+        <button class="icon-btn" id="fPrev" aria-label="Página anterior">‹</button>
+        <span id="fInfo">Capa</span>
+        <button class="icon-btn" id="fNext" aria-label="Próxima página">›</button>
+        <button class="chip" id="fZoom">🔍 Ampliar</button>
+      </div>
+      <input type="range" id="fRange" min="0" max="17" value="0" aria-label="Ir para a página">
+    </div>
+    <details class="all-pages">
+      <summary>Ver todas as páginas em grade</summary>
+      <div class="book-grid" id="bookGrid"></div>
+    </details>
   </div>
 </section>
 

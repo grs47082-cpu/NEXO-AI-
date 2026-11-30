@@ -88,7 +88,9 @@
   grid.innerHTML = G.receitas.map((r, i) => `
     <button class="rcard reveal" data-id="${r.id}" data-tipo="${r.tipo}" aria-label="Abrir receita: ${esc(r.nome)}">
       <span class="n">${String(i + 1).padStart(2, "0")}</span>
+      <span class="glare" aria-hidden="true"></span>
       <div class="im"><img src="${r.img}" alt="${esc(r.nome)}" loading="lazy"></div>
+      <img class="face" src="${r.foto}" alt="" loading="lazy">
       <div class="bd">
         <h3>${esc(r.nome)}</h3>
         <p>${esc(r.sub)}</p>
@@ -128,7 +130,7 @@
         <div class="t"><h2 id="mTitle">${esc(r.nome)}</h2><p>${esc(r.sub)}</p></div>
       </div>
       <div class="m-body">
-        <div class="speech"><div class="av">${esc(r.quem[0])}</div><p><b>Oi! Eu sou ${esc(r.quem)}.</b> ${esc(r.fala)}</p></div>
+        <div class="speech"><div class="av pic"><img src="${r.foto}" alt="${esc(r.quem)}"></div><p><b>Oi! Eu sou ${esc(r.quem)}.</b> ${esc(r.fala)}</p></div>
         <div class="selos">${r.selos.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
         <div class="tabs" role="tablist">
           <button class="tab ${tab === "preparo" ? "on" : ""}" data-tab="preparo" role="tab" aria-selected="${tab === "preparo"}">🧺 Ingredientes e preparo</button>
@@ -415,6 +417,71 @@
     if (!lb.open) lb.showModal();
   }
   $("#bookGrid").addEventListener("click", (e) => { const b = e.target.closest(".pg"); if (b) openPage(+b.dataset.i); });
+
+  /* ---------- Livro 3D (folhear) ---------- */
+  const book = $("#book"), L = Math.ceil(N / 2);
+  let turned = 0;
+  const pageSrc = (n) => `img/paginas/p${pad(n)}.webp`;
+  book.innerHTML = Array.from({ length: L }, (_, i) => {
+    const f = 2 * i + 1, b = 2 * i + 2;
+    return `<div class="leaf" data-l="${i}" style="z-index:${L - i}">
+      <div class="fc front"><img data-src="${pageSrc(f)}" alt="Página ${f}"></div>
+      ${b <= N ? `<div class="fc back"><img data-src="${pageSrc(b)}" alt="Página ${b}"></div>`
+               : `<div class="fc back blank">Cuidar da saúde é cuidar da vida, da família e da comunidade. 💚</div>`}
+    </div>`;
+  }).join("");
+  const leaves = $$(".leaf", book);
+  const loadNear = () => leaves.forEach((lf, i) => {
+    if (Math.abs(i - turned) <= 2 || Math.abs(i - (turned - 1)) <= 2)
+      $$("img[data-src]", lf).forEach((im) => { im.src = im.dataset.src; delete im.dataset.src; });
+  });
+  function showBook(animIdx) {
+    leaves.forEach((lf, i) => {
+      const t = i < turned;
+      lf.classList.toggle("turned", t);
+      lf.style.zIndex = t ? i + 1 : L - i;
+    });
+    if (animIdx != null) {
+      const lf = leaves[animIdx];
+      lf.classList.add("moving");
+      setTimeout(() => lf.classList.toggle("moving", false), 1000);
+    }
+    book.classList.toggle("closed", turned === 0);
+    book.classList.toggle("end", turned === L);
+    $("#fInfo").textContent = turned === 0 ? "Capa" : turned === L ? "Fim · obrigado!" :
+      `Páginas ${turned * 2}–${Math.min(turned * 2 + 1, N)} de ${N}`;
+    $("#fPrev").disabled = turned === 0;
+    $("#fNext").disabled = turned === L;
+    $("#fRange").value = turned;
+    loadNear();
+  }
+  const turn = (d) => {
+    const n = Math.max(0, Math.min(L, turned + d));
+    if (n === turned) return;
+    const idx = d > 0 ? turned : n;
+    turned = n; showBook(idx);
+  };
+  book.addEventListener("click", (e) => {
+    const r = book.getBoundingClientRect();
+    const mid = turned === 0 ? r.left + r.width * 0.25 : turned === L ? r.left + r.width * 0.75 : r.left + r.width / 2;
+    turn(e.clientX >= mid ? 1 : -1);
+  });
+  book.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+  });
+  let bx = null;
+  book.addEventListener("touchstart", (e) => { bx = e.touches[0].clientX; }, { passive: true });
+  book.addEventListener("touchend", (e) => {
+    if (bx == null) return;
+    const dx = e.changedTouches[0].clientX - bx; bx = null;
+    if (Math.abs(dx) > 40) { e.preventDefault(); turn(dx < 0 ? 1 : -1); }
+  });
+  $("#fPrev").onclick = () => turn(-1);
+  $("#fNext").onclick = () => turn(1);
+  $("#fRange").addEventListener("input", (e) => { turned = +e.target.value; showBook(); });
+  $("#fZoom").onclick = () => openPage(turned === 0 ? 0 : Math.min(N - 1, turned * 2 - 1));
+  showBook();
   $("#lbPrev").onclick = () => openPage(lbi - 1);
   $("#lbNext").onclick = () => openPage(lbi + 1);
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest("[data-close]")) lb.close(); });
@@ -435,6 +502,102 @@
   /* ---------- Autores ---------- */
   $("#authorList").innerHTML = G.autores.map((a) => `<li>${esc(a)}</li>`).join("");
   $("#orientador").textContent = G.orientador;
+
+  /* ---------- Título letra a letra ---------- */
+  $$(".split").forEach((el) => {
+    const t = el.textContent;
+    el.innerHTML = [...t].map((c, i) => `<span class="ch" style="--i:${i}" aria-hidden="true">${esc(c)}</span>`).join("");
+    el.setAttribute("aria-label", t);
+  });
+
+  /* ---------- Capa 3D segue o ponteiro ---------- */
+  const fine = matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cover = $("#cover3d");
+  if (fine && cover) {
+    $("#inicio").addEventListener("pointermove", (e) => {
+      const r = cover.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      cover.style.setProperty("--ry", (x * 30).toFixed(2) + "deg");
+      cover.style.setProperty("--rx", (-y * 20).toFixed(2) + "deg");
+    });
+    $("#inicio").addEventListener("pointerleave", () => { cover.style.setProperty("--ry", "0deg"); cover.style.setProperty("--rx", "0deg"); });
+  }
+
+  /* ---------- Tilt nos cartões de receita ---------- */
+  if (fine) {
+    grid.addEventListener("pointermove", (e) => {
+      const c = e.target.closest(".rcard"); if (!c) return;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--ry", ((px - .5) * 12).toFixed(2) + "deg");
+      c.style.setProperty("--rx", ((.5 - py) * 10).toFixed(2) + "deg");
+      c.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      c.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    });
+    grid.addEventListener("pointerout", (e) => {
+      const c = e.target.closest(".rcard");
+      if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg"); }
+    });
+  }
+
+  /* ---------- Equipe ---------- */
+  $("#teamRow").innerHTML = G.receitas.map((r) => `
+    <button class="member" data-id="${r.id}"><span class="av"><img src="${r.foto}" alt="" loading="lazy"></span>
+      <b>${esc(r.quem)}</b><small>${esc(r.nome)}</small></button>`).join("") + `
+    <a class="member" href="#movimento"><span class="av"><img src="img/equipe/margarethath.webp" alt="" loading="lazy"></span>
+      <b>Margarethath</b><small>Fisioterapeuta · Movimento em casa</small></a>`;
+  $("#teamRow").addEventListener("click", (e) => { const m = e.target.closest("button.member"); if (m) openRecipe(m.dataset.id); });
+
+  /* ---------- Cardápio da semana ---------- */
+  const DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+  const sugestao = ["suco", "abobora", "omelete", "farofa", "vinagrete", "carne", "bolo"];
+  let menu = store.get("cardapio", sugestao);
+  if (!Array.isArray(menu) || menu.length !== 7) menu = sugestao.slice();
+  const menuDays = $("#menuDays");
+  const byId = (id) => G.receitas.find((r) => r.id === id);
+  menuDays.innerHTML = DIAS.map((d, i) => `
+    <div class="mday" data-d="${i}">
+      <div class="pic"></div>
+      <div class="in">
+        <label for="dia${i}">${d}</label>
+        <select id="dia${i}" data-d="${i}">
+          <option value="">— escolha —</option>
+          ${G.receitas.map((r) => `<option value="${r.id}">${esc(r.nome)}</option>`).join("")}
+        </select>
+        <button class="open" data-open="${i}">Ver receita →</button>
+      </div>
+    </div>`).join("");
+  function paintMenu(pop) {
+    $$(".mday", menuDays).forEach((el, i) => {
+      const r = byId(menu[i]);
+      $("select", el).value = r ? r.id : "";
+      const pic = $(".pic", el);
+      pic.classList.toggle("none", !r);
+      pic.style.backgroundImage = r ? `url(${r.img})` : "";
+      pic.textContent = r ? "" : "🍽️";
+      $(".open", el).hidden = !r;
+      if (pop === true || pop === i) { el.classList.toggle("pop", false); void el.offsetWidth; el.classList.add("pop"); }
+    });
+    const picked = menu.map(byId).filter(Boolean);
+    $("#jarNum").textContent = picked.length;
+    $("#jarFill").style.height = (picked.length / 7) * 100 + "%";
+    $("#sumTitle").textContent = picked.length === 1 ? "parte de alimento salva do lixo" : "partes de alimentos salvas do lixo";
+    $("#sumList").innerHTML = picked.length
+      ? menu.map((id, i) => byId(id) ? `<li>♻️ ${esc(byId(id).salva)}<small>${DIAS[i]} · ${esc(byId(id).nome)}</small></li>` : "").join("")
+      : `<li>Escolha receitas para ver o que deixa de ir para o lixo.</li>`;
+    store.set("cardapio", menu);
+  }
+  menuDays.addEventListener("change", (e) => {
+    const s = e.target.closest("select"); if (!s) return;
+    menu[+s.dataset.d] = s.value; paintMenu(+s.dataset.d);
+  });
+  menuDays.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openRecipe(menu[+b.dataset.open]); });
+  $("#shuffle").onclick = () => {
+    const ids = G.receitas.map((r) => r.id).sort(() => Math.random() - .5);
+    menu = DIAS.map((_, i) => ids[i % ids.length]); paintMenu(true);
+    confetti();
+  };
+  $("#clearMenu").onclick = () => { menu = Array(7).fill(""); paintMenu(true); };
+  paintMenu();
 
   observe();
 

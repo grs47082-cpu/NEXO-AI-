@@ -36,7 +36,7 @@ window.GUIA = {
 
   receitas: [
     {
-      id: "suco", pagina: 6, img: "img/suco.webp", tipo: "bebida",
+      id: "suco", foto: "img/equipe/babi.webp", salva: "casca de 1 abacaxi", pagina: 6, img: "img/suco.webp", tipo: "bebida",
       nome: "Suco de casca de abacaxi",
       sub: "Refrescante, econômico e com reaproveitamento",
       quem: "Babi", fala: "Hoje vou te ensinar uma receita simples, saudável e que aproveita o que muitas vezes vai para o lixo!",
@@ -61,7 +61,7 @@ window.GUIA = {
       dica: "A casca que iria para o lixo vira uma bebida refrescante: reaproveitamento e menos desperdício."
     },
     {
-      id: "abobora", pagina: 8, img: "img/abobora.webp", tipo: "prato",
+      id: "abobora", foto: "img/equipe/thiago.webp", salva: "casca de 500 g de abóbora", pagina: 8, img: "img/abobora.webp", tipo: "prato",
       nome: "Creme de abóbora com casca e feijão",
       sub: "Nutritivo, regional e com reaproveitamento",
       quem: "Thiago", fala: "Hoje vou ensinar uma receita nutritiva e regional!",
@@ -85,7 +85,7 @@ window.GUIA = {
       dica: "Não é necessário descascar a abóbora. A casca bem higienizada pode ser cozida junto com a polpa — é nutritiva e dá ainda mais sabor ao creme!"
     },
     {
-      id: "farofa", pagina: 10, img: "img/farofa.webp", tipo: "prato",
+      id: "farofa", foto: "img/equipe/stefany.webp", salva: "cascas de 4 bananas-da-terra", pagina: 10, img: "img/farofa.webp", tipo: "prato",
       nome: "Farofa de casca de banana-da-terra",
       sub: "Simples, regional e com reaproveitamento",
       quem: "Stefany", fala: "Hoje vou ensinar uma receita prática e saudável!",
@@ -109,7 +109,7 @@ window.GUIA = {
       dica: "Ao consumir ou utilizar a polpa da banana em outra preparação, reserve as cascas limpas para fazer a farofa no mesmo dia."
     },
     {
-      id: "chips", pagina: 12, img: "img/chips.webp", tipo: "lanche",
+      id: "chips", foto: "img/equipe/heshilley.webp", salva: "cascas de 4 batatas", pagina: 12, img: "img/chips.webp", tipo: "lanche",
       nome: "Chips de casca de batata",
       sub: "Crocante, simples e com reaproveitamento",
       quem: "Heshilley", fala: "Hoje vou ensinar uma receita prática, crocante e com reaproveitamento!",
@@ -135,7 +135,7 @@ window.GUIA = {
       dica: "Ao preparar batatas para outra receita, aproveite as cascas bem higienizadas para fazer chips no mesmo dia."
     },
     {
-      id: "omelete", pagina: 14, img: "img/omelete.webp", tipo: "prato",
+      id: "omelete", foto: "img/equipe/antonielly.webp", salva: "talos de couve e cheiro-verde", pagina: 14, img: "img/omelete.webp", tipo: "prato",
       nome: "Omelete de talos de couve e cheiro-verde",
       sub: "Prático, nutritivo e com reaproveitamento",
       quem: "Antonielly", fala: "Hoje vou ensinar uma receita prática e nutritiva!",
@@ -160,7 +160,7 @@ window.GUIA = {
       dica: "Quando utilizar as folhas da couve e do cheiro-verde em outras refeições, reserve os talos, lave bem e pique para usar em omeletes, sopas e refogados."
     },
     {
-      id: "pao", pagina: 16, img: "img/pao.webp", tipo: "forno",
+      id: "pao", foto: "img/equipe/lucas.webp", salva: "cascas de 6 bananas", pagina: 16, img: "img/pao.webp", tipo: "forno",
       nome: "Pão de casca de banana",
       sub: "Caseiro, nutritivo e com reaproveitamento",
       quem: "Lucas", fala: "Hoje vou ensinar uma receita prática e nutritiva!",
@@ -187,7 +187,7 @@ window.GUIA = {
       dica: "Ao usar a polpa da banana, aproveite as cascas bem higienizadas nesta receita, reduzindo o desperdício e valorizando o alimento."
     },
     {
-      id: "vinagrete", pagina: 18, img: "img/vinagrete.webp", tipo: "prato",
+      id: "vinagrete", foto: "img/equipe/fabian.webp", salva: "2 xícaras de entrecasca de melancia", pagina: 18, img: "img/vinagrete.webp", tipo: "prato",
       nome: "Vinagrete de entrecasca de melancia",
       sub: "Refrescante, leve e com reaproveitamento",
       quem: "Fabian", fala: "Hoje vou ensinar uma receita leve e refrescante com reaproveitamento.",
@@ -214,7 +214,7 @@ window.GUIA = {
       dica: "Após consumir a parte vermelha da melancia, reserve a parte branca antes de descartar a casca externa."
     },
     {
-      id: "refogado", pagina: 20, img: "img/refogado.webp", tipo: "prato",
+      id: "refogado", foto: "img/equipe/raphael.webp", salva: "2 xícaras de entrecasca de melão", pagina: 20, img: "img/refogado.webp", tipo: "prato",
       nome: "Refogado de entrecasca de melão com maxixe",
       sub: "Caseiro, leve e com reaproveitamento",
       quem: "Raphael", fala: "Hoje vou te ensinar uma receita caseira com reaproveitamento.",
@@ -241,7 +241,7 @@ window.GUIA = {
       dica: "Após consumir a polpa do melão, aproveite a parte branca e firme próxima à casca para preparar refogados, evitando que essa parte vá para o lixo."
     },
     {
-      id: "carne", pagina: 22, img: "img/carne.webp", tipo: "prato",
+      id: "carne", foto: "img/equipe/thiagor.webp", salva: "cascas de 5 bananas", pagina: 22, img: "img/carne.webp", tipo: "prato",
       nome: "Carne louca (refogado) de casca de banana",
       sub: "Saborosa, econômica e com reaproveitamento",
       quem: "Thiago", fala: "Hoje vou ensinar uma receita prática e saudável!",
@@ -265,7 +265,7 @@ window.GUIA = {
       dica: "Após consumir a banana, aproveite as cascas bem higienizadas para esta receita, reduzindo o desperdício e valorizando o alimento."
     },
     {
-      id: "bolo", pagina: 24, img: "img/bolo.webp", tipo: "forno",
+      id: "bolo", foto: "img/equipe/andressa.webp", salva: "cascas de 4 bananas", pagina: 24, img: "img/bolo.webp", tipo: "forno",
       nome: "Bolo de casca de banana",
       sub: "Sem açúcar refinado · adoçado com mel",
       quem: "Andressa", fala: "Hoje vou ensinar uma receita prática e sustentável!",
